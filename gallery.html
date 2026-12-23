@@ -21,8 +21,16 @@ footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{
   nav.open{display:flex; flex-direction:column;}
   .hamburger{display:block;}
 }
+.hamburger{display:none; font-size:28px; background:none; border:none; cursor:pointer;}
+@media (max-width:768px){
+  nav{display:none; position:absolute; top:75px; left:0; right:0; background:white; padding:15px 20px;}
+  nav.open{display:flex; flex-direction:column;}
+  .hamburger{display:block;}
+}
 </style></head><body>
-<header><button class="hamburger" onclick="toggleMenu()">☰</button><div class="logo"><img src="logo.png"><div>
+<header>
+<button class="hamburger" onclick="toggleMenu()">☰</button>
+<div class="logo"><img src="logo.png"><div>
  <nav>
   <a href="index.html">Home</a>
   <a href="programs.html">Programs</a>
@@ -31,7 +39,7 @@ footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{
   <a href="contact.html">Contact</a>
   <a href="donate.html" class="donate-btn">Donate</a>
 </nav>   
-    <h1>ADEBOYES'<br>KINGDOM CHARITY</h1><span>KEEP THE LEGACY OF LOVE ALIVE</span></div></div><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav><a class="btn" href="donate.html">Donate ❤️</a></header>
+</header>
 <section class="hero"><h2>Our <span>Gallery</span></h2><p>Moments of love, smiles and hope from our outreaches.</p></section>
 <div class="grid">
 <video controls width="100%" style="height:230px;object-fit:cover;border-radius:12px"><source src="video1.mp4" type="video/mp4"></video>

@@ -47,10 +47,35 @@ footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{
 
 <footer><p><b>ADEBOYES KINGDOM CHARITY</b> | Keep The Legacy Of Love Alive, One Life At A Time</p><p style="margin-top:10px;opacity:.6;font-size:13px">© 2026 Adeboyes Kingdom Charity. All rights reserved.</p></footer>
 <script>
-function toggleMenu(){
-  var n = document.querySelector('nav');
-  n.classList.toggle('open');
+var nav = document.querySelector('nav');
+var btn = document.querySelector('.hamburger');
+function fixMenu(){
+  if(window.innerWidth <= 768){
+    btn.style.display = 'block';
+    if(!nav.classList.contains('open')) nav.style.display = 'none';
+  } else {
+    btn.style.display = 'none';
+    nav.style.display = 'flex';
+  }
 }
+function toggleMenu(){
+  nav.classList.toggle('open');
+  if(nav.classList.contains('open')){
+    nav.style.display = 'flex';
+    nav.style.flexDirection = 'column';
+    nav.style.position = 'absolute';
+    nav.style.top = '75px';
+    nav.style.left = '0';
+    nav.style.right = '0';
+    nav.style.background = 'white';
+    nav.style.padding = '15px 20px';
+    nav.style.zIndex = '99';
+  } else {
+    nav.style.display = 'none';
+  }
+}
+fixMenu();
+window.addEventListener('resize', fixMenu);
 </script>
 </body>
 </html>
