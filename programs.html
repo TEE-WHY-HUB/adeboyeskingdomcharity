@@ -16,7 +16,16 @@ nav a{margin-left:18px;color:var(--green);font-weight:600;font-size:14px}.btn{ba
 footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{color:var(--gold2)}
 @media(max-width:700px){nav{display:none}.hero h2{font-size:30px}}
 </style></head><body>
-<header><div class="logo"><img src="logo.png"><div><h1>ADEBOYES'<br>KINGDOM CHARITY</h1><span>KEEP THE LEGACY OF LOVE ALIVE</span></div></div><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav><a class="btn" href="donate.html">Donate ❤️</a></header>
+<header>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+  <div class="logo">
+    <img src="logo.png" alt="Adeboyes Kingdom Charity Logo">
+    <div><h1>ADEBOYES'<br>KINGDOM CHARITY</h1><span>KEEP THE LEGACY OF LOVE ALIVE</span></div>
+  </div>
+  <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
+  <a class="btn" href="https://wa.me/2347056410528">Donate Now ❤️</a>
+</nav>
+</header>
 
 <section class="hero"><h2>Our <span>Programs</span></h2><p>Four ways we keep the legacy of love alive — one life at a time.</p></section>
 
@@ -28,4 +37,10 @@ footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{
 </div>
 
 <footer><p><b>ADEBOYES' KINGDOM CHARITY</b> | Keep The Legacy Of Love Alive</p><p style="margin-top:10px">📧 <a href="mailto:Adeboyeskingdom2023@gmail.com">Adeboyeskingdom2023@gmail.com</a> | 📞 07056410528 | 07030886604</p></footer>
+<script>
+function toggleMenu(){
+  var n = document.querySelector('nav');
+  n.classList.toggle('open');
+}
+</script>
 </body></html>
