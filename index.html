@@ -136,13 +136,21 @@
 </footer>
 <script>
 function toggleMenu(){
-  document.querySelector('nav').classList.toggle('open');
+  var n = document.querySelector('nav');
+  if(n.style.display === 'flex'){
+    n.style.display = 'none';
+  } else {
+    n.style.display = 'flex';
+    n.style.flexDirection = 'column';
+    n.style.position = 'absolute';
+    n.style.top = '75px';
+    n.style.left = '0';
+    n.style.right = '0';
+    n.style.background = 'white';
+    n.style.padding = '15px 20px';
+    n.style.zIndex = '1000';
+  }
 }
-document.querySelectorAll("nav a").forEach(a=>{
-  a.addEventListener("click", ()=>{
-    document.querySelector("nav").classList.remove("open");
-  });
-});
 </script>
 </body>
 </html>
