@@ -63,6 +63,22 @@
   nav{display:none !important;}
   nav.show{display:flex !important; flex-direction:column; position:absolute; top:90px; left:0; width:100%; background:white; padding:20px; z-index:999; gap:15px;}
 }
+.hamburger{display:none;font-size:28px;background:none;border:none;cursor:pointer;color:#083D2E;}
+
+@media (max-width: 768px){
+  nav{
+    display:none;
+    position:absolute;
+    top:75px; left:0; right:0;
+    background:white;
+    flex-direction:column;
+    padding:15px 20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+  }
+  nav.open{display:flex;}
+  nav a{margin:0;padding:13px 0;border-bottom:1px solid #eee;font-size:18px;}
+  .hamburger{display:block;}
+}
 </style>
 </head>
 <body>
@@ -73,6 +89,7 @@
     <img src="logo.png" alt="Adeboyes Kingdom Charity Logo">
     <div><h1>ADEBOYES'<br>KINGDOM CHARITY</h1><span>KEEP THE LEGACY OF LOVE ALIVE</span></div>
   </div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
   <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
   <a class="btn" href="https://wa.me/2347056410528">Donate Now ❤️</a>
 </nav>
@@ -128,8 +145,13 @@
 </footer>
 <script>
 function toggleMenu(){
-  document.querySelector('nav').classList.toggle('show');
+  document.querySelector('nav').classList.toggle('open');
 }
+document.querySelectorAll("nav a").forEach(a=>{
+  a.addEventListener("click", ()=>{
+    document.querySelector("nav").classList.remove("open");
+  });
+});
 </script>
 </body>
 </html>
