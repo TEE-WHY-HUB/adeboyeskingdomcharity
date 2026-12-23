@@ -51,18 +51,7 @@
   .donate p{margin:12px auto 22px;max-width:600px}
   footer{background:#062A1F;color:#fff;padding:35px 5%;text-align:center}
   footer a{color:var(--gold2)}
-  @media(max-width:700px){.hero-text h2{font-size:34px} nav{display:none}}
-  .menu-btn{display:none; font-size:28px; background:none; border:none; cursor:pointer;}
-@media (max-width:700px){
-  .menu-btn{display:block;}
-  nav{display:none; flex-direction:column; width:100%;}
-  nav.show{display:flex;}
-}
-@media (max-width: 700px){
-  .menu-btn{display:block !important;}
-  nav{display:none !important;}
-  nav.show{display:flex !important; flex-direction:column; position:absolute; top:90px; left:0; width:100%; background:white; padding:20px; z-index:999; gap:15px;}
-}
+
 .hamburger{display:none;font-size:28px;background:none;border:none;cursor:pointer;color:#083D2E;}
 
 @media (max-width: 768px){
@@ -136,21 +125,8 @@
 </footer>
 <script>
 function toggleMenu(){
-  alert("Button dey work!");
   var n = document.querySelector('nav');
-  if(n.style.display === 'flex'){
-    n.style.display = 'none';
-  } else {
-    n.style.display = 'flex';
-    n.style.flexDirection = 'column';
-    n.style.position = 'absolute';
-    n.style.top = '75px';
-    n.style.left = '0';
-    n.style.right = '0';
-    n.style.background = 'white';
-    n.style.padding = '15px 20px';
-    n.style.zIndex = '1000';
-  }
+  n.classList.toggle('open');
 }
 </script>
 </body>
