@@ -18,8 +18,10 @@ nav a{margin-left:22px;color:var(--green);font-weight:600;font-size:15px}.btn{ba
 .amounts button:hover{background:var(--gold);color:#fff}
 footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{color:var(--gold2)}
 @media(max-width:700px){nav{display:none}.hero h2{font-size:30px}}
+.hamburger{display:none;background:none;border:none;font-size:28px;color:#0B3D2E;cursor:pointer;width:auto;padding:0}
+@media(max-width:700px){.hamburger{display:block}header .btn{display:none}nav.open{display:flex;position:absolute;top:65px;left:0;right:0;background:#fff;flex-direction:column;padding:15px;box-shadow:0 4px 10px rgba(0,0,0,.1);z-index:99}}
 </style></head><body>
-<header><div class="logo"><img src="logo.png"><div><h1>ADEBOYES<br>KINGDOM CHARITY</h1><span>KEEP THE LEGACY OF LOVE ALIVE</span></div></div><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="donate.html">Donate</a></nav><a class="btn" href="https://wa.me/2347056410528">Donate Now ❤️</a></header>
+<header><div class="logo"><img src="logo.png"><div><h1>ADEBOYES<br>KINGDOM CHARITY</h1><span>KEEP THE LEGACY OF LOVE ALIVE</span></div></div><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="donate.html">Donate</a></nav><a class="btn" href="https://wa.me/2347056410528">Donate Now ❤️</a><button class="hamburger" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></header>
 
 <section class="hero"><h2>Your Love Can <span>Change A Life</span> Today ❤️</h2><p>No amount is too small. Your donation goes directly to food, education and care for families in need.</p></section>
 
