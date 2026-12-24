@@ -48,4 +48,26 @@ function toggleMenu(){
   n.classList.toggle('open');
 }
 </script>
-</body></html>
+<style>
+img{cursor:pointer;transition:.3s}
+img:hover{transform:scale(1.03)}
+#imgPopup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#imgPopup img{max-width:95%;max-height:80%;border-radius:12px;animation:zoom .3s}
+#imgPopup p{color:#fff;text-align:center;margin-top:15px}
+#imgPopup span{position:absolute;top:20px;right:25px;color:#fff;font-size:35px;cursor:pointer}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+
+<div id="imgPopup"><span onclick="this.parentElement.style.display='none'">×</span><img id="popupImg"><p id="popupText"></p></div>
+
+<script>
+document.querySelectorAll('img').forEach(img=>{
+  img.onclick=()=>{
+    document.getElementById('popupImg').src=img.src;
+    document.getElementById('popupText').innerText=img.alt||'Adeboyes Kingdom Charity';
+    document.getElementById('imgPopup').style.display='flex';
+  }
+});
+</script>
+</body>
+</html>
