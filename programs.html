@@ -69,5 +69,23 @@ document.querySelectorAll('img').forEach(img=>{
   }
 });
 </script>
+<style>
+header img, .logo img, .navbar-brand img{
+  animation: logoRoll 3s ease-in-out infinite alternate;
+}
+header h1, .logo, .navbar-brand{
+  animation: nameSlide 3s ease-in-out infinite alternate;
+}
+@keyframes logoRoll{
+  0%{transform:translateX(-40px) rotate(-180deg);opacity:0}
+  50%{transform:translateX(0) rotate(0deg);opacity:1}
+  100%{transform:translateX(0) scale(1.08);opacity:1}
+}
+@keyframes nameSlide{
+  0%{transform:translateX(50px);opacity:0}
+  50%{transform:translateX(0);opacity:1}
+  100%{transform:translateX(0);opacity:1}
+}
+</style>
 </body>
 </html>

@@ -32,4 +32,23 @@ footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{
 </div>
 
 <footer><p><b>ADEBOYES KINGDOM CHARITY</b> | Keep The Legacy Of Love Alive, One Life At A Time</p><p style="margin-top:10px">📧 <a href="mailto:Adeboyeskingdom2023@gmail.com">Adeboyeskingdom2023@gmail.com</a> | 📞 07056410528 | 07030886604</p></footer>
-</body></html>
+<style>
+header img, .logo img, .navbar-brand img{
+  animation: logoRoll 3s ease-in-out infinite alternate;
+}
+header h1, .logo, .navbar-brand{
+  animation: nameSlide 3s ease-in-out infinite alternate;
+}
+@keyframes logoRoll{
+  0%{transform:translateX(-40px) rotate(-180deg);opacity:0}
+  50%{transform:translateX(0) rotate(0deg);opacity:1}
+  100%{transform:translateX(0) scale(1.08);opacity:1}
+}
+@keyframes nameSlide{
+  0%{transform:translateX(50px);opacity:0}
+  50%{transform:translateX(0);opacity:1}
+  100%{transform:translateX(0);opacity:1}
+}
+</style>
+</body>
+</html>
