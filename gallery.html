@@ -70,6 +70,15 @@ function toggleMenu(){
   n.classList.toggle('open');
 }
 </script>
+video{
+  transition:all .3s ease;
+  position:relative;
+}
+video:hover, video:active{
+  transform:translateY(-6px) scale(1.04);
+  box-shadow:0 15px 30px rgba(0,0,0,.35);
+  z-index:10;
+}
 <style>
 img{cursor:pointer;transition:.3s}
 img:hover{transform:scale(1.03)}
