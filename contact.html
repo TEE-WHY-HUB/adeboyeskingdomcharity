@@ -43,7 +43,9 @@ footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{
 
 <div class="wrap">
 <div class="box"><h3>📞 Get In Touch</h3><p>📧 <a href="mailto:Adeboyeskingdom2023@gmail.com">Adeboyeskingdom2023@gmail.com</a><br>📞 <a href="tel:+2347056410528">07056410528</a><br>📞 <a href="tel:+2347030886604">07030886604</a><br>📍 Nigeria<br>👑 Founder: ADEBOYE OLUWASEUN SABINA<br><br><b>Bank:</b> Polaris Bank<br><b>Acc No:</b> 1019154013<br><b>Name:</b> ADEBOYE OLUWASEUN SABINA</p><br><a class="btn" href="https://wa.me/2347056410528?text=Hello%20Adeboyes%20Kingdom%20FOUNDATION">Chat On WhatsApp →</a></div>
-<div class="box"><h3>✉️ Send Us A Message</h3><form onsubmit="event.preventDefault();window.location.href='https://wa.me/2347056410528?text='+encodeURIComponent('Name: '+this.name.value+'%0AEmail: '+this.email.value+'%0AMessage: '+this.msg.value);"><input name="name" placeholder="Your Name" required><input name="email" type="email" placeholder="Your Email" required><textarea name="msg" rows="4" placeholder="Your Message..." required></textarea><button type="submit">Send Message Via WhatsApp →</button></form><p style="font-size:13px;color:#777;margin-top:10px;line-height:1.5">When you click Send, e go open WhatsApp with your message ready to send.</p></div>
+<div class="box"><h3>✉️ Send Us A Message</h3><form onsubmit="event.preventDefault();window.location.href='https://wa.me/2347056410528?text='+encodeURIComponent('Name: '+this.name.value+'%0AEmail: '+this.email.value+'%0AMessage: '+this.msg.value);"><input name="name" placeholder="Your Name" required><input name="email" type="email" placeholder="Your Email" required><textarea name="msg" rows="4" placeholder="Your Message..." required></textarea><button type="submit">Send Message Via WhatsApp →</button></form>
+   <button type="button" onclick="sendEmail()" style="width:100%;padding:16px;margin-top:12px;background:#064e2e;color:#fff;border:none;border-radius:50px;font-size:17px;font-weight:bold;cursor:pointer;">✉️ Send Message Via Email →</button>
+ <p style="font-size:13px;color:#777;margin-top:10px;line-height:1.5">When you click Send, is going to open WhatsApp with your message ready to send.</p></div>
 </div>
 
 <footer><p><b>ADEBOYES' KINGDOM FOUNDATION</b> | Keep The Legacy Of Love Alive, One Life At A Time</p><p style="margin-top:10px;opacity:.6;font-size:13px">© 2026 Adeboyes Kingdom FOUNDATION. All rights reserved.</p></footer>
@@ -106,5 +108,14 @@ nav a:hover, nav a:active{
   box-shadow:0 8px 18px rgba(0,0,0,.25);
 }
 </style>
+<script>
+function sendEmail(){
+  var name=document.querySelector('input[name="name"]').value;
+  var email=document.querySelector('input[name="email"]').value;
+  var msg=document.querySelector('textarea[name="msg"]').value;
+  var body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\n"+msg);
+  window.location.href="mailto:Adeboyeskingdom2023@gmail.com?subject=Message%20from%20Website&body="+body;
+}
+</script>
 </body>
 </html>
