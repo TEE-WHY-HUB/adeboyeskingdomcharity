@@ -3,17 +3,17 @@
 <title>Gallery | ADEBOYES' KINGDOM FOUNDATION</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-:root{--green:#0B3D2E;--gold:#C9A227;--gold2:#E8C547;--cream:#F8F5E8}
+:root{--green:#0b6b2f;--gold:#C9A227;--gold2:#E8C547;--cream:#F8F5E8}
 body{background:var(--cream)} a{text-decoration:none}
-header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;position:relative;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .logo{display:flex;align-items:center;gap:12px}.logo img{width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
 .logo h1{font-size:19px;color:var(--green);line-height:1.1}.logo span{font-size:11px;color:var(--gold);letter-spacing:1px;font-weight:700}
 nav a{margin-left:18px;color:var(--green);font-weight:600;font-size:14px}.btn{background:var(--gold);color:#fff;padding:11px 22px;border-radius:30px;font-weight:700}
 .hero{background:var(--green);color:#fff;padding:55px 5%;text-align:center}.hero h2{font-size:38px}.hero h2 span{color:var(--gold2)}.hero p{max-width:600px;margin:12px auto;opacity:.9}
-.grid{padding:40px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid{padding:40px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,360px));gap:16px}
 .grid img{width:100%;height:230px;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 4px 15px rgba(0,0,0,.1)}
 .note{background:#fff;margin:0 5% 40px;padding:20px;border-radius:12px;text-align:center;border-left:5px solid var(--gold)}
-footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{color:var(--gold2)}
+footer{background:#0b6b2f;color:#fff;padding:30px 5%;text-align:center}footer a{color:var(--gold2)}
 @media(max-width:700px){nav{display:none}}
 .hamburger{display:none; font-size:28px; background:none; border:none; cursor:pointer;}
 @media (max-width:768px){
@@ -29,7 +29,7 @@ footer{background:#062A1F;color:#fff;padding:30px 5%;text-align:center}footer a{
 }
 nav a{
   display:inline-block;
-  transition:all .25s ease;
+  transition:all .25s ease;color:#0b6b2f;font-weight:800;opacity:1;color:#0b6b2f;font-weight:800;opacity:1;
 }
 nav a:hover, nav a:active{
   transform:translateY(-4px) scale(1.12);
@@ -52,7 +52,7 @@ nav a:hover, nav a:active{
 </nav>
 </header>    
 <section class="hero"><h2>Our <span>Gallery</span></h2><p>Moments of love, smiles and hope from our outreaches.</p></section>
-<div class="grid">
+<div class="grid" id="liveGallery">
 <video controls width="100%" style="height:230px;object-fit:cover;border-radius:12px"><source src="video1.mp4" type="video/mp4"></video>
 <video controls width="100%" style="height:230px;object-fit:cover;border-radius:12px"><source src="video2.mp4" type="video/mp4"></video>
 <video controls width="100%" style="height:230px;object-fit:cover;border-radius:12px"><source src="video3.mp4" type="video/mp4"></video>
@@ -139,6 +139,31 @@ btn.onclick=()=>{
     btn.innerText='▶ Play Music';
   }
 };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+async function loadLiveGallery(){
+  const box=document.getElementById('liveGallery');
+  const {data,error}=await db.from('gallery_items')
+    .select('*').order('created_at',{ascending:false});
+
+  if(error){return;}
+  if(!data.length){return;}
+
+  box.innerHTML+=data.map(item=>`
+    <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0002">
+      ${item.media_type==='video'
+        ? `<video controls src="${item.media_url}" style="width:100%;height:240px;object-fit:cover"></video>`
+        : `<img src="${item.media_url}" alt="${item.title||''}" style="width:100%;height:240px;object-fit:cover">`}
+      <div style="padding:14px">
+        <h3 style="margin:0 0 6px;color:#0b6b2f">${item.title||''}</h3>
+        <p style="margin:0;color:#0b6b2f">${item.caption||''}</p>
+      </div>
+    </div>`).join('');
+}
+loadLiveGallery();
 </script>
 </body>
 </html>
