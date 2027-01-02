@@ -177,11 +177,18 @@ header h1, .logo, .navbar-brand{
   100%{transform:translateX(0);opacity:1}
 }
 </style>
-<section style="padding:50px 20px;background:#f4f8f4;text-align:center">
-<h2 style="color:#0b6b2f;margin-bottom:25px">Latest Announcements</h2>
-<div id="annList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,360px));gap:18px;justify-content:center;max-width:1100px;margin:auto">
-<p>Loading...</p>
-</div>
+<style>
+@keyframes annRoll{
+from{transform:translateX(100vw)}
+to{transform:translateX(-100%)}
+}
+#annList{display:flex;gap:60px;width:max-content;animation:annRoll 18s linear infinite}
+#annList>*{white-space:nowrap;margin:0;color:#062A1F !important;opacity:1 !important}
+#annList strong{color:#062A1F !important}
+body{padding-bottom:40px !important}
+</style>
+<section style="position:fixed;left:0;right:0;bottom:0;z-index:999;background:#ffffff;color:#062A1F;text-align:center;padding:10px 12px;font-weight:700;font-size:15px"></section>
+<div id="annList"><p style="margin:0">Loading announcements...</p></div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
@@ -192,7 +199,7 @@ const box=document.getElementById('annList');
 const {data,error}=await db.from('announcements').select('*').order('created_at',{ascending:false}).limit(3);
 if(error){box.innerHTML='<p>Could not load announcements.</p>';console.log(error);return}
 if(!data.length){box.innerHTML='<p>No announcements yet.</p>';return}
-box.innerHTML=data.map(x=>`<div style="background:#fff;border-radius:14px;padding:22px;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.08)"><h3 style="color:#0b6b2f;margin:0 0 10px">${escA(x.title)}</h3><p style="margin:0;line-height:1.6">${escA(x.body)}</p></div>`).join('');
+box.innerHTML=data.map(x=>`<span><strong>${escA(x.title)}:</strong> ${escA(x.body)}</span>`).join('');
 }
 loadAnn();
 </script>
